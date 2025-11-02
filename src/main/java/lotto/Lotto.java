@@ -6,12 +6,14 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
+import static lotto.LottoRules.REQUIRED_SIZE;
+import static lotto.LottoRules.MIN_NUMBER;
+import static lotto.LottoRules.MAX_NUMBER;
+
+
 public class Lotto {
     private final List<Integer> numbers;
     private static final int LOTTO_TICKET_PRICE = 1000;
-    private static final int REQUIRED_SIZE = 6;
-    private static final int MIN_NUMBER = 1;
-    private static final int MAX_NUMBER = 45;
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
@@ -47,7 +49,7 @@ public class Lotto {
     }
 
     private static void validateNumbersFilled(List<Integer> numbers) {
-        if (numbers.stream().anyMatch( Objects::isNull)) {
+        if (numbers.stream().anyMatch(Objects::isNull)) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 null을 포함할 수 없습니다.");
         }
     }
