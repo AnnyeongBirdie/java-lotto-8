@@ -1,5 +1,8 @@
 package lotto;
 
+import camp.nextstep.edu.missionutils.Randoms;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -12,7 +15,7 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.numbers = new ArrayList<>(numbers); //defensive copy
     }
 
     public static int getPrice() {
@@ -20,9 +23,8 @@ public class Lotto {
     }
 
     public List<Integer> getNumbers() {
-        return numbers;
+        return Collections.unmodifiableList(numbers); //return unmodifiable list
     }
-
 
     private void validate(List<Integer> numbers) {
         validateNumbersProvided(numbers);
@@ -34,31 +36,31 @@ public class Lotto {
 
     private static void validateNumbersProvided(List<Integer> numbers) {
         if (numbers == null) {
-            throw new IllegalArgumentException("numbers.null.list");
+            throw new IllegalArgumentException("[ERROR] 로또 번호가 있어야 합니다.");
         }
     }
 
     private static void validateSize(List<Integer> numbers) {
         if (numbers.size() != REQUIRED_SIZE) {
-            throw new IllegalArgumentException("numbers.size.invalid");
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개의 숫자여야 합니다.");
         }
     }
 
     private static void validateNumbersFilled(List<Integer> numbers) {
         if (numbers.stream().anyMatch( Objects::isNull)) {
-            throw new IllegalArgumentException("numbers.null.element");
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 null을 포함할 수 없습니다.");
         }
     }
 
     private static void validateRange(List<Integer> numbers) {
         if (numbers.stream().anyMatch(num -> num < MIN_NUMBER || num > MAX_NUMBER)) {
-            throw new IllegalArgumentException("numbers.range.invalid");
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 1 부터 45 사이의 숫자여야 합니다.");
         }
     }
 
     private static void validateDuplication(List<Integer> numbers) {
         if (numbers.stream().distinct().count() != REQUIRED_SIZE) {
-            throw new IllegalArgumentException("numbers.duplicate");
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
         }
     }
 
