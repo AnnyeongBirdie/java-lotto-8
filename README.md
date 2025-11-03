@@ -10,6 +10,24 @@
 
 ## 프로젝트 구조 (Project Structure)
 
+````
+src/main/java/lotto
+ ├─ Application.java
+ ├─ LottoController.java
+ │
+ ├─ model
+ │   ├─ Lotto.java
+ │   ├─ LottoJudge.java
+ │   ├─ LottoRules.java
+ │   └─ LottoConsts.java
+ │
+ ├─ view
+ │   ├─ InputView.java
+ │   └─ OutputView.java
+ │
+ ├─ LottoService.java
+ └─ LottoParser.java
+````
 
 
 ---
@@ -20,7 +38,7 @@
 * **로또 번호 입력 및 유효성 검사**
   * 로또 번호는 6개여야 한다. 
   * 모든 번호는 1 이상 45 이하의 숫자여야 한다. 
-  * 복된 번호가 없어야 한다. 
+  * 중복된 번호가 없어야 한다. 
   * 유효하지 않은 입력에 대해 적절한 예외 메시지를 출력한다. 
   * 로또 번호를 Lotto 객체로 생성한다.
 
