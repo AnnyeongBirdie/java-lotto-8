@@ -2,7 +2,8 @@ package lotto.model;
 
 public final class LottoConsts {
 
-    private LottoConsts() {}
+    private LottoConsts() {
+    }
 
     public static final int REQUIRED_SIZE = 6;
     public static final int MIN = 1;

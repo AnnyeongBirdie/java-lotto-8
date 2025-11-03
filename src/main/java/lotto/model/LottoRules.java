@@ -5,11 +5,11 @@ import java.util.Arrays;
 // lottery prize tiers as enum (first place winner, second place winner, etc.)
 public enum LottoRules {
     FIRST(6, false, 2_000_000_000L, "6개 일치 (2,000,000,000원) - "),
-    SECOND(5, true,   30_000_000L, "5개 일치, 보너스 볼 일치 (30,000,000원) - "),
-    THIRD(5, false,   1_500_000L,  "5개 일치 (1,500,000원) - "),
-    FOURTH(4, false,  50_000L,     "4개 일치 (50,000원) - "),
-    FIFTH(3, false,   5_000L,      "3개 일치 (5,000원) - "),
-    MISS(0, false,    0L,          ""); // losing ticket
+    SECOND(5, true, 30_000_000L, "5개 일치, 보너스 볼 일치 (30,000,000원) - "),
+    THIRD(5, false, 1_500_000L, "5개 일치 (1,500,000원) - "),
+    FOURTH(4, false, 50_000L, "4개 일치 (50,000원) - "),
+    FIFTH(3, false, 5_000L, "3개 일치 (5,000원) - "),
+    MISS(0, false, 0L, ""); // losing ticket
 
     // instance variables
     private final int matchCount;
@@ -27,8 +27,13 @@ public enum LottoRules {
 
     // getter method
 
-    public long prize() { return prize; }
-    public String label() { return label; }
+    public long prize() {
+        return prize;
+    }
+
+    public String label() {
+        return label;
+    }
 
     // factory method
 

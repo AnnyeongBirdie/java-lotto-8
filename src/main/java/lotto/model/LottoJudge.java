@@ -30,7 +30,9 @@ public class LottoJudge {
         Set<Integer> win = new HashSet<>(winningNumbers);
         int count = 0;
         for (Integer n : ticketNumbers) {
-            if (win.contains(n)) count++;
+            if (win.contains(n)) {
+                count++;
+            }
         }
         return count;
     }
