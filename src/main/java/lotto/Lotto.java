@@ -1,70 +1,53 @@
 package lotto;
 
-import camp.nextstep.edu.missionutils.Randoms;
-import java.util.ArrayList;
-import java.util.Collections;
+import static lotto.LottoConsts.*;
+
+import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
-
-import static lotto.LottoRules.REQUIRED_SIZE;
-import static lotto.LottoRules.MIN_NUMBER;
-import static lotto.LottoRules.MAX_NUMBER;
-
+import java.util.Set;
 
 public class Lotto {
     private final List<Integer> numbers;
-    private static final int LOTTO_TICKET_PRICE = 1000;
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = new ArrayList<>(numbers); //defensive copy
-    }
-
-    public static int getPrice() {
-        return LOTTO_TICKET_PRICE;
+        this.numbers = List.copyOf(numbers); //defensive copy, unmodifiable
     }
 
     public List<Integer> getNumbers() {
-        return Collections.unmodifiableList(numbers); //return unmodifiable list
+        return numbers; //return already unmodifiable list
     }
 
     private void validate(List<Integer> numbers) {
-        validateNumbersProvided(numbers);
-        validateSize(numbers);
-        validateNumbersFilled(numbers);
-        validateRange(numbers);
-        validateDuplication(numbers);
+        requireNonNull(numbers);
+        requireSize(numbers);
+        requireRangeAndNoDup(numbers);
     }
 
-    private static void validateNumbersProvided(List<Integer> numbers) {
+    private void requireNonNull(List<Integer> numbers) {
         if (numbers == null) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호가 있어야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 로또 번호 리스트가 null입니다.");
         }
     }
 
-    private static void validateSize(List<Integer> numbers) {
+    private void requireSize(List<Integer> numbers) {
         if (numbers.size() != REQUIRED_SIZE) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개의 숫자여야 합니다.");
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 " + REQUIRED_SIZE + "개여야 합니다.");
         }
     }
 
-    private static void validateNumbersFilled(List<Integer> numbers) {
-        if (numbers.stream().anyMatch(Objects::isNull)) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 null을 포함할 수 없습니다.");
+    private void requireRangeAndNoDup(List<Integer> numbers) {
+        Set<Integer> seen = new HashSet<>();
+        for (Integer n : numbers) {
+            if (n == null) {
+                throw new IllegalArgumentException("[ERROR] 로또 번호에 null이 포함되어 있습니다.");
+            }
+            if (n < MIN || n > MAX) {
+                throw new IllegalArgumentException("[ERROR] 로또 번호는 " + MIN + "부터 " + MAX + " 사이의 숫자여야 합니다.");
+            }
+            if (!seen.add(n)) {
+                throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
+            }
         }
     }
-
-    private static void validateRange(List<Integer> numbers) {
-        if (numbers.stream().anyMatch(num -> num < MIN_NUMBER || num > MAX_NUMBER)) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1 부터 45 사이의 숫자여야 합니다.");
-        }
-    }
-
-    private static void validateDuplication(List<Integer> numbers) {
-        if (numbers.stream().distinct().count() != REQUIRED_SIZE) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
-        }
-    }
-
-
 }
