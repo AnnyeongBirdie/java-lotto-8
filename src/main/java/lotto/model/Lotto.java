@@ -39,17 +39,27 @@ public class Lotto {
     private void requireRangeAndNoDup(List<Integer> numbers) {
         Set<Integer> seen = new HashSet<>();
         for (Integer n : numbers) {
+            validateNotNull(n);
+            validateRange(n);
+            validateNotDuplication(n, seen);
+        }
+    }
 
-            if (n == null) {
-                throw new IllegalArgumentException("[ERROR] 로또 번호는 null을 포함할 수 없습니다.");
-            }
+    private static void validateNotNull(Integer n) {
+        if (n == null) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 null을 포함할 수 없습니다.");
+        }
+    }
 
-            if (n < MIN || n > MAX) {
-                throw new IllegalArgumentException("[ERROR] 로또 번호는 " + MIN + "부터 " + MAX + " 사이여야 합니다.");
-            }
-            if (!seen.add(n)) {
-                throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
-            }
+    private static void validateRange(Integer n) {
+        if (n < MIN || n > MAX) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 " + MIN + "부터 " + MAX + " 사이여야 합니다.");
+        }
+    }
+
+    private static void validateNotDuplication(Integer n, Set<Integer> seen) {
+        if (!seen.add(n)) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
         }
     }
 }
