@@ -9,9 +9,7 @@ public class LottoParser {
 
     public static int parsePurchaseAmount(String input) {
         int amount = parsePositiveInt(input);
-        if (amount % TICKET_PRICE != 0) {
-            throw new IllegalArgumentException("[ERROR] 금액은 1000원 단위여야 합니다.");
-        }
+        validatePurchaseUnit(amount);
         return amount;
     }
 
@@ -23,20 +21,13 @@ public class LottoParser {
 
     public static int parseBonusNumber(String input, List<Integer> winning) {
         int bonus = parsePositiveInt(input);
-        if (bonus < MIN || bonus > MAX) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1~45 범위여야 합니다.");
-        }
-        if (winning.contains(bonus)) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
-        }
+        validateBonusRange(bonus);
+        validateBonusNotInWinning(winning, bonus);
         return bonus;
     }
 
     private static int parsePositiveInt(String input) {
-        if (input == null || input.isBlank()) {
-            throw new IllegalArgumentException("[ERROR] 입력이 비어 있습니다.");
-        }
-
+        validateNotEmpty(input);
         try {
             int n = Integer.parseInt(input.trim());
             if (n <= 0) {
@@ -49,9 +40,7 @@ public class LottoParser {
     }
 
     private static List<Integer> parseCommaNumbers(String input) {
-        if (input == null || input.isBlank()) {
-            throw new IllegalArgumentException("[ERROR] 입력이 비어 있습니다.");
-        }
+        validateNotEmpty(input);
 
         String[] parts = input.split(",");
         List<Integer> nums = new ArrayList<>();
@@ -63,6 +52,12 @@ public class LottoParser {
             throw new IllegalArgumentException("[ERROR] 숫자만 입력해야 합니다.");
         }
         return nums;
+    }
+
+    private static void validatePurchaseUnit(int amount) {
+        if (amount % TICKET_PRICE != 0) {
+            throw new IllegalArgumentException("[ERROR] 금액은 1000원 단위여야 합니다.");
+        }
     }
 
     private static void validateSixUnique(List<Integer> nums) {
@@ -79,6 +74,24 @@ public class LottoParser {
                 throw new IllegalArgumentException("[ERROR] 번호는 중복될 수 없습니다.");
             }
             seen[n] = true;
+        }
+    }
+
+    private static void validateBonusNotInWinning(List<Integer> winning, int bonus) {
+        if (winning.contains(bonus)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
+        }
+    }
+
+    private static void validateBonusRange(int bonus) {
+        if (bonus < MIN || bonus > MAX) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1~45 범위여야 합니다.");
+        }
+    }
+
+    private static void validateNotEmpty(String input) {
+        if (input == null || input.isBlank()) {
+            throw new IllegalArgumentException("[ERROR] 입력이 비어 있습니다.");
         }
     }
 }
