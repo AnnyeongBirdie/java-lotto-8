@@ -46,25 +46,6 @@ public class LottoJudge {
       LottoValidator.validateSixUniqueNumbers(winningNumbers, "당첨 번호", MIN, MAX, REQUIRED_SIZE);
     }
 
-    private static void validateWinningNumbersNoDup(int n, boolean[] seen) {
-        if (seen[n]) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 중복될 수 없습니다.");
-        }
-        seen[n] = true;
-    }
-
-    private static void validateWinningNumbersRange(int n) {
-        if (n < MIN || n > MAX) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1~45 범위여야 합니다.");
-        }
-    }
-
-    private static void validateSize(List<Integer> winningNumbers) {
-        if (winningNumbers.size() != REQUIRED_SIZE) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 " + REQUIRED_SIZE + "개여야 합니다.");
-        }
-    }
-
     private void validateBonusNumber(List<Integer> winningNumbers, int bonusNumber) {
         validateBonusNumberRange(bonusNumber);
         validateBonusNumberNotInWinning(winningNumbers, bonusNumber);
