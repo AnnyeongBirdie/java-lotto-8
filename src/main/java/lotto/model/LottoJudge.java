@@ -12,7 +12,10 @@ public class LottoJudge {
     private final int bonusNumber;
 
     public LottoJudge(List<Integer> winningNumbers, int bonusNumber) {
-        validate(winningNumbers, bonusNumber);
+        LottoValidator.validateSixUniqueNumbers(winningNumbers, "당첨 번호", MIN, MAX, REQUIRED_SIZE);
+        LottoValidator.validateBonusRange(bonusNumber, MIN, MAX);
+        LottoValidator.validateBonusNotInWinning(winningNumbers, bonusNumber);
+
         this.winningNumbers = List.copyOf(winningNumbers);
         this.bonusNumber = bonusNumber;
     }
@@ -35,31 +38,5 @@ public class LottoJudge {
             }
         }
         return count;
-    }
-
-    private void validate(List<Integer> winningNumbers, int bonusNumber) {
-        validateWinningNumbers(winningNumbers);
-        validateBonusNumber(winningNumbers, bonusNumber);
-    }
-
-    private void validateWinningNumbers(List<Integer> winningNumbers) {
-      LottoValidator.validateSixUniqueNumbers(winningNumbers, "당첨 번호", MIN, MAX, REQUIRED_SIZE);
-    }
-
-    private void validateBonusNumber(List<Integer> winningNumbers, int bonusNumber) {
-        validateBonusNumberRange(bonusNumber);
-        validateBonusNumberNotInWinning(winningNumbers, bonusNumber);
-    }
-
-    private static void validateBonusNumberNotInWinning(List<Integer> winningNumbers, int bonusNumber) {
-        if (winningNumbers.contains(bonusNumber)) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
-        }
-    }
-
-    private static void validateBonusNumberRange(int bonusNumber) {
-        if (bonusNumber < MIN || bonusNumber > MAX) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 " + MIN + "부터 " + MAX + " 사이여야 합니다.");
-        }
     }
 }
