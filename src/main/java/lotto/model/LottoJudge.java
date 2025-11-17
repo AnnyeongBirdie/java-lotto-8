@@ -43,13 +43,7 @@ public class LottoJudge {
     }
 
     private void validateWinningNumbers(List<Integer> winningNumbers) {
-        validateSize(winningNumbers);
-
-        boolean[] seen = new boolean[MAX + 1];
-        for (int n : winningNumbers) {
-            validateWinningNumbersRange(n);
-            validateWinningNumbersNoDup(n, seen);
-        }
+      LottoValidator.validateSixUniqueNumbers(winningNumbers, "당첨 번호", MIN, MAX, REQUIRED_SIZE);
     }
 
     private static void validateWinningNumbersNoDup(int n, boolean[] seen) {
