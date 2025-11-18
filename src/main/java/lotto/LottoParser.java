@@ -5,6 +5,7 @@ import java.util.List;
 import lotto.model.LottoValidator;
 
 import static lotto.model.LottoConsts.*;
+import static lotto.model.LottoErrorMessage.*;
 
 public class LottoParser {
 
@@ -25,7 +26,7 @@ public class LottoParser {
     public static int parseBonusNumber(String input, List<Integer> winning) {
         LottoValidator.validateNotEmpty(input, "보너스 번호");
         int bonus = parsePositiveInt(input);
-        LottoValidator.validateBonusRange(bonus, MIN, MAX);
+        LottoValidator.validateBonusRange(bonus, "보너스 번호", MIN, MAX);
         LottoValidator.validateBonusNotInWinning(winning, bonus);
         return bonus;
     }
@@ -34,11 +35,11 @@ public class LottoParser {
         try {
             int n = Integer.parseInt(input.trim());
             if (n <= 0) {
-                throw new IllegalArgumentException("[ERROR] 숫자는 양수여야 합니다.");
+                throw new IllegalArgumentException(POSITIVE_ONLY.format());
             }
             return n;
         } catch (Exception e) {
-            throw new IllegalArgumentException("[ERROR] 숫자만 입력해야 합니다.");
+            throw new IllegalArgumentException(NUMBER_ONLY.format());
         }
     }
 
@@ -49,7 +50,7 @@ public class LottoParser {
                     .map(Integer::parseInt)
                     .toList();
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 숫자만 입력해야 합니다.");
+            throw new IllegalArgumentException(NUMBER_ONLY.format());
         }
     }
 }

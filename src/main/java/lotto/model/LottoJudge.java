@@ -13,7 +13,7 @@ public class LottoJudge {
 
     public LottoJudge(List<Integer> winningNumbers, int bonusNumber) {
         LottoValidator.validateSixUniqueNumbers(winningNumbers, "당첨 번호", MIN, MAX, REQUIRED_SIZE);
-        LottoValidator.validateBonusRange(bonusNumber, MIN, MAX);
+        LottoValidator.validateBonusRange(bonusNumber, "보너스 번호", MIN, MAX);
         LottoValidator.validateBonusNotInWinning(winningNumbers, bonusNumber);
 
         this.winningNumbers = List.copyOf(winningNumbers);
