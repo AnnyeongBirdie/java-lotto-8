@@ -1,6 +1,7 @@
 package lotto.model;
 
 import java.util.List;
+import org.junit.platform.commons.util.StringUtils;
 
 public class LottoValidator {
 
@@ -9,7 +10,7 @@ public class LottoValidator {
     }
 
     public static void validateNotEmpty(String input, String fieldName) {
-        if (input == null || input.isBlank()) {
+        if (StringUtils.isBlank(input)) {
             throw new IllegalArgumentException(LottoErrorMessage.EMPTY_INPUT.format(fieldName));
         }
     }
