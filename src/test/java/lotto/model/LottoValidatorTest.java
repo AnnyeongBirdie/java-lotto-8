@@ -153,14 +153,14 @@ public class LottoValidatorTest {
     @DisplayName("validateBonusRange: 1~45 사이의 숫자는 통과한다")
     void validateBonusRange_valid_pass() {
         assertDoesNotThrow(() ->
-                LottoValidator.validateBonusRange(1, MIN, MAX)
+                LottoValidator.validateBonusRange(1, "보너스 번호", MIN, MAX)
         );
     }
 
     @Test
     @DisplayName("validateBonusRange: 0이면 예외를 던진다")
     void validateBonusRange_outOfRange_zero_fail() {
-        assertThatThrownBy(() -> LottoValidator.validateBonusRange(0, MIN, MAX)
+        assertThatThrownBy(() -> LottoValidator.validateBonusRange(0, "보너스 번호", MIN, MAX)
         ).isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("1~45 사이여야 합니다");
     }
@@ -168,7 +168,7 @@ public class LottoValidatorTest {
     @Test
     @DisplayName("validateBonusRange: 음수면 예외를 던진다")
     void validateBonusRange_outOfRange_negativeNumber_fail() {
-        assertThatThrownBy(() -> LottoValidator.validateBonusRange(-1, MIN, MAX)
+        assertThatThrownBy(() -> LottoValidator.validateBonusRange(-1, "보너스 번호", MIN, MAX)
         ).isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("1~45 사이여야 합니다");
     }
@@ -176,7 +176,7 @@ public class LottoValidatorTest {
     @Test
     @DisplayName("validateBonusRange: 45보다 큰 수이면 예외를 던진다")
     void validateBonusRange_outOfRange_tooBig_fail() {
-        assertThatThrownBy(() -> LottoValidator.validateBonusRange(46, MIN, MAX)
+        assertThatThrownBy(() -> LottoValidator.validateBonusRange(46, "보너스 번호", MIN, MAX)
         ).isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("1~45 사이여야 합니다");
     }
