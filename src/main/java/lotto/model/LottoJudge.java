@@ -31,12 +31,9 @@ public class LottoJudge {
 
     private int countMatches(List<Integer> ticketNumbers) {
         Set<Integer> win = new HashSet<>(winningNumbers);
-        int count = 0;
-        for (Integer n : ticketNumbers) {
-            if (win.contains(n)) {
-                count++;
-            }
-        }
-        return count;
+        return (int) ticketNumbers
+                .stream()
+                .filter(win::contains)
+                .count();
     }
 }

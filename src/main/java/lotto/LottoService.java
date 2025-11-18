@@ -1,5 +1,6 @@
 package lotto;
 
+import java.util.stream.IntStream;
 import lotto.model.Lotto;
 import lotto.model.LottoJudge;
 import lotto.model.LottoRules;
@@ -15,13 +16,13 @@ public class LottoService {
     public static List<Lotto> issueTickets(int amount) {
         int count = amount / TICKET_PRICE;
 
-        List<Lotto> list = new ArrayList<>();
-        for (int i = 0; i < count; i++) {
-            List<Integer> nums = new ArrayList<>(Randoms.pickUniqueNumbersInRange(MIN, MAX, REQUIRED_SIZE));
-            Collections.sort(nums);
-            list.add(new Lotto(nums));
-        }
-        return list;
+        return IntStream.range(0, count)
+                .mapToObj(i -> {
+                    List<Integer> nums = new ArrayList<>(Randoms.pickUniqueNumbersInRange(MIN, MAX, REQUIRED_SIZE));
+                    Collections.sort(nums);
+                    return new Lotto(nums);
+                })
+                .toList();
     }
 
     public static Map<LottoRules, Integer> evaluate(List<Lotto> tickets, LottoJudge judge) {
