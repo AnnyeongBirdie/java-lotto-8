@@ -162,7 +162,7 @@ public class LottoValidatorTest {
     void validateBonusRange_outOfRange_zero_fail() {
         assertThatThrownBy(() -> LottoValidator.validateBonusRange(0, "보너스 번호", MIN, MAX)
         ).isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("1~45 사이여야 합니다");
+                .hasMessageContaining("1~45 범위여야 합니다");
     }
 
     @Test
@@ -170,7 +170,7 @@ public class LottoValidatorTest {
     void validateBonusRange_outOfRange_negativeNumber_fail() {
         assertThatThrownBy(() -> LottoValidator.validateBonusRange(-1, "보너스 번호", MIN, MAX)
         ).isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("1~45 사이여야 합니다");
+                .hasMessageContaining("1~45 범위여야 합니다");
     }
 
     @Test
@@ -178,7 +178,7 @@ public class LottoValidatorTest {
     void validateBonusRange_outOfRange_tooBig_fail() {
         assertThatThrownBy(() -> LottoValidator.validateBonusRange(46, "보너스 번호", MIN, MAX)
         ).isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("1~45 사이여야 합니다");
+                .hasMessageContaining("1~45 범위여야 합니다");
     }
 
     @Test
