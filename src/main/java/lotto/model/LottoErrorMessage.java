@@ -9,7 +9,9 @@ public enum LottoErrorMessage {
     BONUS_OVERLAP("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다."),
     INVALID_UNIT("[ERROR] 금액은 %d원 단위여야 합니다."),
     POSITIVE_ONLY("[ERROR] 숫자는 양수여야 합니다."),
-    NUMBER_ONLY("[ERROR] 숫자만 입력해야 합니다.");
+    NUMBER_ONLY("[ERROR] 숫자만 입력해야 합니다."),
+    NULL_LIST("[ERROR] %s 리스트가 null입니다."),
+    NULL_ELEMENT("[ERROR] %s에 null 값이 포함되어 있습니다.");
 
     private final String message;
 

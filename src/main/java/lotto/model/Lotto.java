@@ -1,16 +1,26 @@
 package lotto.model;
 
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import static lotto.model.LottoConsts.*;
 
+// Lotto 는 번호 6개를 가진 도메인 객체이며 불변이다.
 public class Lotto {
+
     private final List<Integer> numbers;
 
+    // Lotto 생성자는 전달받은 numbers 리스트를 도메인 규칙에 따라 유효성 검사한 후 불변 리스트로 저장한다.
     public Lotto(List<Integer> numbers) {
-        validate(numbers);
+        // 도메인 규칙 검증: 6개, 범위, 중복 등
+        LottoValidator.validateSixUniqueNumbers(
+                numbers,
+                "로또 번호",
+                MIN,
+                MAX,
+                REQUIRED_SIZE
+        );
+
+        // Immutable 유지
         this.numbers = List.copyOf(numbers);
     }
 
@@ -18,48 +28,8 @@ public class Lotto {
         return numbers;
     }
 
-    private void validate(List<Integer> numbers) {
-        requireNonNull(numbers);
-        requireSize(numbers);
-        requireRangeAndNoDup(numbers);
-    }
-
-    private void requireNonNull(List<Integer> numbers) {
-        if (numbers == null) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호 리스트가 null입니다.");
-        }
-    }
-
-    private void requireSize(List<Integer> numbers) {
-        if (numbers.size() != REQUIRED_SIZE) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 " + REQUIRED_SIZE + "개여야 합니다.");
-        }
-    }
-
-    private void requireRangeAndNoDup(List<Integer> numbers) {
-        Set<Integer> seen = new HashSet<>();
-        for (Integer n : numbers) {
-            validateNotNull(n);
-            validateRange(n);
-            validateNotDuplication(n, seen);
-        }
-    }
-
-    private static void validateNotNull(Integer n) {
-        if (n == null) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 null을 포함할 수 없습니다.");
-        }
-    }
-
-    private static void validateRange(Integer n) {
-        if (n < MIN || n > MAX) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 " + MIN + "부터 " + MAX + " 사이여야 합니다.");
-        }
-    }
-
-    private static void validateNotDuplication(Integer n, Set<Integer> seen) {
-        if (!seen.add(n)) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
-        }
+    @Override
+    public String toString() {
+        return numbers.toString();
     }
 }

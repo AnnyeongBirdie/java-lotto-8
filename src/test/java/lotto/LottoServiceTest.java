@@ -57,4 +57,13 @@ class LottoServiceTest {
         // 총 상금 = 1,505,000 → 1,505,000 / 2,000 * 100 = 75,250.0%
         assertThat(yield).isEqualTo(75_250.0);
     }
+
+    @DisplayName("구매 금액만큼 로또 티켓을 발행한다")
+    @Test
+    void issueTickets_createsTicketsByAmount() {
+        int amount = 8000; // 8장
+        List<Lotto> tickets = LottoService.issueTickets(amount);
+
+        assertThat(tickets).hasSize(8);
+    }
 }
