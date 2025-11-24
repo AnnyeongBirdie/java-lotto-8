@@ -1,6 +1,7 @@
-package lotto.model;
+package lotto.validator;
 
 import java.util.List;
+import lotto.common.LottoErrorMessage;
 import org.junit.platform.commons.util.StringUtils;
 
 

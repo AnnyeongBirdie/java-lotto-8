@@ -1,14 +1,14 @@
-package lotto;
+package lotto.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
-import lotto.model.Lotto;
-import lotto.model.LottoJudge;
-import lotto.model.LottoRules;
+import lotto.domain.Lotto;
+import lotto.domain.LottoJudge;
+import lotto.domain.LottoRules;
 
 import java.util.*;
 import java.util.stream.IntStream;
 
-import static lotto.model.LottoConsts.*;
+import static lotto.common.LottoConsts.*;
 
 
 // LottoService 는 비즈니스 로직(도메일 로직)을 담당하는 서비스 계층
@@ -27,6 +27,7 @@ public class LottoService {
 
     // 구매 금액에 따른 롯토 티켓 발행 개수를 계산
     // 그 개수 만큼 랜덤 로또 티켓을 생성해서 반환
+    // 🚩 Problem : Service returns domain objects
     public static List<Lotto> issueTickets(int amount) {
         int count = amount / TICKET_PRICE;
 

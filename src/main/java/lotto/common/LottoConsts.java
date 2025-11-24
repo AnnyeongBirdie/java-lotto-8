@@ -1,4 +1,4 @@
-package lotto.model;
+package lotto.common;
 
 public final class LottoConsts {
 

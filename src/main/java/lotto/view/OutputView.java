@@ -1,7 +1,7 @@
 package lotto.view;
 
-import lotto.model.Lotto;
-import lotto.model.LottoRules;
+import lotto.domain.Lotto;
+import lotto.domain.LottoRules;
 
 import java.util.List;
 import java.util.Map;

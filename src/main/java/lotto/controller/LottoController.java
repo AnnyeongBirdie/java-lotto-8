@@ -1,8 +1,10 @@
-package lotto;
+package lotto.controller;
 
-import lotto.model.Lotto;
-import lotto.model.LottoJudge;
-import lotto.model.LottoRules;
+import lotto.parser.LottoParser;
+import lotto.service.LottoService;
+import lotto.domain.Lotto;
+import lotto.domain.LottoJudge;
+import lotto.domain.LottoRules;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
@@ -43,7 +45,7 @@ public class LottoController {
         List<Lotto> tickets = issueTickets(amount);
 
         //3. 발급 결과 출력
-        output.printPurchaseCount(tickets.size());
+        output.printPurchaseCount(tickets.size()); // 🚩 Problem : controller passes List<Lotto> directly to view
         output.printLottos(tickets);
 
         //4. 당첨 번호 입력
@@ -54,7 +56,7 @@ public class LottoController {
 
         // 6. Judge 생성 후 평가
         LottoJudge judge = new LottoJudge(winningNumbers, bonusNumber);
-        Map<LottoRules, Integer> stats = LottoService.evaluate(tickets, judge);
+        Map<LottoRules, Integer> stats = LottoService.evaluate(tickets, judge); // 🚩 Problem : Domain enum exposed to controller
 
 
         // 7. 수익률 계산

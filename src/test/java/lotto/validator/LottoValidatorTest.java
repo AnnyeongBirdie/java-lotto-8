@@ -1,9 +1,9 @@
-package lotto.model;
+package lotto.validator;
 
-import static lotto.model.LottoConsts.MAX;
-import static lotto.model.LottoConsts.MIN;
-import static lotto.model.LottoConsts.REQUIRED_SIZE;
-import static lotto.model.LottoConsts.TICKET_PRICE;
+import static lotto.common.LottoConsts.MAX;
+import static lotto.common.LottoConsts.MIN;
+import static lotto.common.LottoConsts.REQUIRED_SIZE;
+import static lotto.common.LottoConsts.TICKET_PRICE;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 

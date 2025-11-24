@@ -1,10 +1,11 @@
-package lotto.model;
+package lotto.domain;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import lotto.validator.LottoValidator;
 
-import static lotto.model.LottoConsts.*;
+import static lotto.common.LottoConsts.*;
 
 public class LottoJudge {
 

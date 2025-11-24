@@ -1,8 +1,9 @@
-package lotto.model;
+package lotto.domain;
 
 import java.util.List;
+import lotto.validator.LottoValidator;
 
-import static lotto.model.LottoConsts.*;
+import static lotto.common.LottoConsts.*;
 
 // Lotto 는 번호 6개를 가진 도메인 객체이며 불변이다.
 public class Lotto {

@@ -1,8 +1,8 @@
-package lotto;
+package lotto.service;
 
-import lotto.model.Lotto;
-import lotto.model.LottoJudge;
-import lotto.model.LottoRules;
+import lotto.domain.Lotto;
+import lotto.domain.LottoJudge;
+import lotto.domain.LottoRules;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

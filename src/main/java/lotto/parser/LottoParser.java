@@ -1,11 +1,11 @@
-package lotto;
+package lotto.parser;
 
 import java.util.Arrays;
 import java.util.List;
-import lotto.model.LottoValidator;
+import lotto.validator.LottoValidator;
 
-import static lotto.model.LottoConsts.*;
-import static lotto.model.LottoErrorMessage.*;
+import static lotto.common.LottoConsts.*;
+import static lotto.common.LottoErrorMessage.*;
 
 // LottoParser 는 View 에서 입력 받은 문자열을 도메인 계층에서 사용할 수 있도록 숫자, 리스트 형태로 변형해준다
 
