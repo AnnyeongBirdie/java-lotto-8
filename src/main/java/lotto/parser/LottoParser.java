@@ -38,13 +38,15 @@ public class LottoParser {
     }
 
     private static int parsePositiveInt(String input) {
+        String trimmed = input.trim();
         try {
-            int n = Integer.parseInt(input.trim());
+            int n = Integer.parseInt(trimmed);
             if (n <= 0) {
-                throw new IllegalArgumentException(POSITIVE_ONLY.format());
+                throw new IllegalArgumentException(POSITIVE_ONLY.format()); // 0 은 여기서 캐치
             }
             return n;
-        } catch (Exception e) {
+        } catch (NumberFormatException e) {
+            // 진짜 숫자로 파싱이 안 될 때만 NUMBER_ONLY
             throw new IllegalArgumentException(NUMBER_ONLY.format());
         }
     }

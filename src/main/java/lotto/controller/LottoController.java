@@ -1,15 +1,13 @@
 package lotto.controller;
 
+import lotto.dto.LottoTicketDto;
+import lotto.dto.LottoResultDto;
 import lotto.parser.LottoParser;
 import lotto.service.LottoService;
-import lotto.domain.Lotto;
-import lotto.domain.LottoJudge;
-import lotto.domain.LottoRules;
 import lotto.view.InputView;
 import lotto.view.OutputView;
 
 import java.util.List;
-import java.util.Map;
 
 // LottoController 는 MVC 구조 중 흐름을 제어하는 Controller 역할을 한다
 // View 와 Model 사이를 연결 한다
@@ -32,20 +30,19 @@ public class LottoController {
      * 3. 발급 결과 출력
      * 4. 당첨 번호 입력
      * 5. 보너스 번호 입력
-     * 6. 평가
-     * 7. 수익률 계산
-     * 8. 최종 결과 출력
+     * 6. 평가 및 수익률 계산
+     * 7. 최종 결과 출력
      */
 
     public void run() {
         // 1. 구매 금액 입력
         int amount = readAmount();
 
-        //2. 로또 티켓 발급
-        List<Lotto> tickets = issueTickets(amount);
+        //2. 로또 티켓 발급 (DTO 로 받음)
+        List<LottoTicketDto> tickets = issueTickets(amount);
 
         //3. 발급 결과 출력
-        output.printPurchaseCount(tickets.size()); // 🚩 Problem : controller passes List<Lotto> directly to view
+        output.printPurchaseCount(tickets.size());
         output.printLottos(tickets);
 
         //4. 당첨 번호 입력
@@ -54,17 +51,16 @@ public class LottoController {
         //5. 보너스 번호 입력
         int bonusNumber = readBonusNumber(winningNumbers);
 
-        // 6. Judge 생성 후 평가
-        LottoJudge judge = new LottoJudge(winningNumbers, bonusNumber);
-        Map<LottoRules, Integer> stats = LottoService.evaluate(tickets, judge); // 🚩 Problem : Domain enum exposed to controller
+        // 6. 평가 및 수익률 계산 (Service 에 모두 위임, DTO 로 받음)
+        LottoResultDto result = LottoService.evaluateAndCalculateYield(
+                tickets,
+                winningNumbers,
+                bonusNumber,
+                amount
+        );
 
-
-        // 7. 수익률 계산
-
-        double yield = LottoService.calculateYield(stats, amount);
-
-        // 8. 최종 결과 출력
-        printResult(stats, yield);
+        // 7. 최종 결과 출력
+        printResult(result);
     }
 
     // --------------------------------------------------------
@@ -112,11 +108,11 @@ public class LottoController {
     }
 
     // --------------------------------------------------------
-    //                  모델/서비스 호출
+    //               서비스 호출
     // --------------------------------------------------------
 
-    // LottoService 에 위임해서 구매 금액에 따라 발행할 로또 티켓 개수를 계산하고 그 수만큼 램덤으로 로또를 생성해 반환
-    private List<Lotto> issueTickets(int purchaseAmount) {
+    // LottoService 에 위임해서 구매 금액에 따라 로또 티켓을 발행하고 DTO 로 받음
+    private List<LottoTicketDto> issueTickets(int purchaseAmount) {
         return LottoService.issueTickets(purchaseAmount);
     }
 
@@ -125,8 +121,8 @@ public class LottoController {
     // --------------------------------------------------------
 
     // 최종 당첨 통계, 수익율을 출력한다
-    private void printResult(Map<LottoRules, Integer> stats, double yield) {
-        output.printStatistics(stats);
-        output.printYield(yield);
+    private void printResult(LottoResultDto result) {
+        output.printStatistics(result.getRankStatistics());
+        output.printYield(result.getYieldRate());
     }
 }
